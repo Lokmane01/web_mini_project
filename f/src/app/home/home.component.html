@@ -1,20 +1,20 @@
 <aside>
     <div></div>
     <div class="">
-        <div class="room_item py-3 px-2">
+        <div class="room_item py-3 px-2" *ngFor="let chat of chats" (click)="setChat(chat)" [ngClass]="c_chat!=undefined&&c_chat._id==chat._id?'active':''">
             <img src=""/>
             <div>
-                <p class="user_name">User 15</p>
-                <p class="msg">hada win bdit f lweb</p>
+                <p class="user_name">{{chat.user_name}}</p>
+                <p class="msg">{{chat.last_message?chat.last_message:''}}</p>
             </div>
         </div>
     </div>
 </aside>
 <main>
-    <div class="d-none">Select a chat to start messaging</div>
-    <div class="room d-flex flex-column" style="height: 100%;">
+    <div [ngClass]="c_chat!=undefined?'d-none':''" class="select_chat">Select a chat to start messaging</div>
+    <div [ngClass]="c_chat==undefined?'d-none':'d-flex'" class="room flex-column" style="height: 100%;">
         <div class="p-3">
-            <p class="user_name">User 15</p>
+            <p class="user_name">{{c_chat!=undefined?c_chat.user_name:''}}</p>
             <p class="status">online</p>
         </div>
         <div class="messages" style="flex-grow: 1;">

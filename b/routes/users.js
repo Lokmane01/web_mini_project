@@ -1,4 +1,6 @@
 var express = require('express');
+const jwt = require('jsonwebtoken');
+const { key } = require('../controllers/authController');
 var router = express.Router();
 
 router.use((req, res, next) => {

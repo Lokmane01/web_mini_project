@@ -8,6 +8,8 @@ const mongoose = require('mongoose');
 
 var authRouter = require('./routes/auth');
 var usersRouter = require('./routes/users');
+var chatRouter = require('./routes/chat');
+var messageRouter = require('./routes/message');
 
 var app = express();
 
@@ -36,6 +38,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', authRouter);
 app.use('/users', usersRouter);
+app.use('/chat', chatRouter);
+app.use('/message', messageRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

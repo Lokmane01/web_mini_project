@@ -8,6 +8,9 @@ aside{
 .room_item{
     cursor: pointer;
 }
+.room_item.active{
+    background-color: #03a9f4!important;
+}
 .room_item:hover{
     background-color: #F5F5F5;
 }
@@ -24,6 +27,9 @@ aside{
 }
 p{
     margin: 0;
+}
+.room_item.active p{
+    color: #fff!important;
 }
 .room_item .user_name{
     line-height: 24px;
@@ -42,6 +48,12 @@ main{
     left: 360px;
     right: 0;
     bottom: 0;
+}
+.select_chat{
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
 }
 .room .user_name{
     line-height: 18px;
