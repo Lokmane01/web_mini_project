@@ -20,7 +20,7 @@ function start(){
     server.listen(3001);
 }
 function send(to,message){
-    io.to(to).emit('message',"hi "+message);
+    io.to(to).emit('message',message);
 }
 exports.start = start;
 exports.send = send;

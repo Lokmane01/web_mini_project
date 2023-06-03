@@ -48,6 +48,7 @@ main{
     left: 360px;
     right: 0;
     bottom: 0;
+    min-width: 360px;
 }
 .select_chat{
     position: relative;

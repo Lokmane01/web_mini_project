@@ -21,8 +21,8 @@ exports.create = async function(req,res,next){
     }
     await msg.save();
     let j = chat.users.findIndex(function(item){return item.toString()==msg.user});
-    send(chat.users[1-j].toString(),msg.message)
-    return res.json({success:true});
+    send(chat.users[1-j].toString(),JSON.stringify(msg));
+    return res.json({success:true,data:msg});
 }
 exports.get = async function(req,res,next){
     let messages = await message.find({chat:req.params.chat});
