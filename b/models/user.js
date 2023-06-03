@@ -3,7 +3,7 @@ const { Schema } = mongoose;
 
 const userSchema = new Schema(
     {
-        userName: {
+        user_name: {
             type: String,
             required: [true]
         }, 
@@ -22,7 +22,7 @@ const userSchema = new Schema(
                             _id:{$ne:this._id}
                         },
                         {
-                            userName:this.userName
+                            user_name:this.user_name
                         }
                     ]
                 });
