@@ -16,4 +16,17 @@ export class AuthService {
   login(user:IUser){
     return this.http.post("http://localhost:3000/login",user,{responseType:'json'});
   }
+  setToken(res:any) {
+    localStorage.setItem('token', res.token);
+  }  
+  getToken():string|null {
+    return localStorage.getItem('token');
+  }          
+  logout() {
+    localStorage.removeItem("token");
+  }
+  public isLoggedIn():boolean{
+    const authToken = this.getToken();
+    return authToken!=null && authToken!="";
+  } 
 }

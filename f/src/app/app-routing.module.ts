@@ -10,17 +10,19 @@ const routes: Routes = [
     path:"register",
     component:RegisterComponent,
     canActivate:[AuthGuard],
-    data:{s:true}
+    data:{login:false}
   },
   {
     path:"login",
     component:LoginComponent,
-    canActivate:[AuthGuard]
+    canActivate:[AuthGuard],
+    data:{login:false}
   },
   {
     path:"home",
     component:HomeComponent,
-    canActivate:[AuthGuard]
+    canActivate:[AuthGuard],
+    data:{login:true}
   },
   {path:"**",redirectTo:"login"}
 ];

@@ -8,7 +8,7 @@ exports.login = async function(req,res,next){
     })
     if(user){
         if(bcrypt.compareSync(req.body.password,user.password))
-            return res.json({token:jwt.sign({'id':user._id,user_name:user.user_name},key)});
+            return res.json({success:true,token:jwt.sign({'id':user._id,user_name:user.user_name},key)});
     }
     return res.json({success:false});
 }
