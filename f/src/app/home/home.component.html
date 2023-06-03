@@ -1,28 +1,30 @@
 <aside>
     <div></div>
     <div class="">
-        <div class="room_item py-3 px-2" *ngFor="let chat of chats" (click)="setChat(chat)" [ngClass]="c_chat!=undefined&&c_chat._id==chat._id?'active':''">
+        <div class="room_item py-3 px-2" *ngFor="let chatItem of chats" (click)="setChat(chatItem)" [ngClass]="chat!=undefined&&chat._id==chatItem._id?'active':''">
             <img src=""/>
             <div>
-                <p class="user_name">{{chat.user_name}}</p>
-                <p class="msg">{{chat.last_message?chat.last_message:''}}</p>
+                <p class="user_name">{{chatItem.user_name}}</p>
+                <p class="msg">{{chatItem.last_message?chatItem.last_message:''}}</p>
             </div>
         </div>
     </div>
 </aside>
 <main>
-    <div [ngClass]="c_chat!=undefined?'d-none':''" class="select_chat">Select a chat to start messaging</div>
-    <div [ngClass]="c_chat==undefined?'d-none':'d-flex'" class="room flex-column" style="height: 100%;">
+    <div [ngClass]="chat!=undefined?'d-none':''" class="select_chat">Select a chat to start messaging</div>
+    <div [ngClass]="chat==undefined?'d-none':'d-flex'" class="room flex-column" style="height: 100%;">
         <div class="p-3">
-            <p class="user_name">{{c_chat!=undefined?c_chat.user_name:''}}</p>
+            <p class="user_name">{{chat!=undefined?chat.user_name:''}}</p>
             <p class="status">online</p>
         </div>
         <div class="messages" style="flex-grow: 1;">
 
         </div>
         <div class="msg d-flex flex-row px-3">
-            <input type="text" class="py-3" style="flex-grow: 1;" placeholder="Write a message..."/>
-            <button class="btn btn-primary ml-2">send</button>
+            <form #msgForm="ngForm" style="flex-grow: 1;" >
+                <input type="text" class="py-3 w-100"name="msg" #msg="ngModel" ngModel placeholder="Write a message..." required/>
+            </form>
+            <button class="btn btn-primary ml-2" [disabled]="!msgForm.valid" (click)="send()">send</button>
         </div>
     </div>
 </main>

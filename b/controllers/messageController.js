@@ -6,8 +6,8 @@ const { getUserId } = require("./authController");
 exports.create = async function(req,res,next){
     let msg = new message();
     msg.chat = req.body.chat;
-    msg.user = req.body.user;
-    msg.date = req.body.date;
+    msg.user = getUserId(req.headers.authorization);
+    msg.date = Date.now();
     msg.message = req.body.message;
     try{
         e = user.validateSync();

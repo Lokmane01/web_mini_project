@@ -3,10 +3,10 @@ const { Schema } = mongoose;
 
 const messageSchema = new Schema(
     {
-        chat: { type :Schema.Types.ObjectId, ref: 'chat' }, 
-        user: { type :Schema.Types.ObjectId, ref: 'user' }, 
-        message: {type: String},
-        date: {type: Date},
+        chat: { type :Schema.Types.ObjectId, ref: 'chat', required:true}, 
+        user: { type :Schema.Types.ObjectId, ref: 'user', required:true}, 
+        message: {type: String, required:true},
+        date: {type: Date, required:true},
     },
     {
         versionKey:false, 

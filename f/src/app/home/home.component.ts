@@ -1,5 +1,6 @@
-import { Component,OnInit,ChangeDetectorRef } from '@angular/core';
+import { Component,OnInit,ChangeDetectorRef,ViewChild,ElementRef } from '@angular/core';
 import { ChatService } from '../chat.service';
+import {NgForm} from '@angular/forms'
 
 @Component({
   selector: 'app-home',
@@ -8,14 +9,15 @@ import { ChatService } from '../chat.service';
 })
 export class HomeComponent implements OnInit{
   chats:any = [];
-  c_chat:any = undefined;
-  constructor(private chat:ChatService, private changeDetection: ChangeDetectorRef){}
+  chat:any = undefined;
+  @ViewChild('msgForm') msgForm!: NgForm;
+  constructor(private chatService:ChatService, private changeDetection: ChangeDetectorRef){}
 
   ngOnInit(): void {
-    this.chat.getNewMessage().subscribe((res:any)=>{
+    this.chatService.getNewMessage().subscribe((res:any)=>{
 
     });
-    this.chat.getChats().subscribe((res:any)=>{
+    this.chatService.getChats().subscribe((res:any)=>{
       if(res.success){
         this.chats = res.data;
         this.changeDetection.detectChanges();
@@ -23,6 +25,16 @@ export class HomeComponent implements OnInit{
     })
   }
   setChat(chat:any){
-    this.c_chat = chat;
+    this.chat = chat;
+    this.msgForm.reset();
+  }
+  send(){
+    let data = {chat:this.chat._id,message:this.msgForm.controls['msg'].value}
+    this.chatService.sendMessage(data).subscribe((res:any)=>{
+      if(res.success)
+        this.msgForm.reset();
+      else
+        alert("error")
+    })
   }
 }
