@@ -20,6 +20,6 @@ router.use((req, res, next) => {
 
 
 router.post('/', messageController.create);
-router.get('/', messageController.get);
+router.get('/:chat', messageController.get);
 
 module.exports = router;

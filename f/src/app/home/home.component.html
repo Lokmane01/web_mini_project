@@ -17,8 +17,8 @@
             <p class="user_name">{{chat!=undefined?chat.user_name:''}}</p>
             <p class="status">online</p>
         </div>
-        <div class="messages" style="flex-grow: 1;">
-
+        <div class="messages px-2" style="flex-grow: 1;">
+            <p *ngFor="let msg of messages" class="d-block py-2 px-3 m-2" [ngClass]="msg.user==user_id?'active':''">{{msg.message}}</p>
         </div>
         <div class="msg d-flex flex-row px-3">
             <form #msgForm="ngForm" style="flex-grow: 1;" >

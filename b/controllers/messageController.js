@@ -25,6 +25,6 @@ exports.create = async function(req,res,next){
     return res.json({success:true});
 }
 exports.get = async function(req,res,next){
-    let messages = await message.find({chat:req.body.chat});
+    let messages = await message.find({chat:req.params.chat});
     return res.json({success:true,data:messages});
 }

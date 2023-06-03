@@ -66,6 +66,19 @@ main{
 }
 .room .messages{
     background-color: #F5F5F5;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.room .messages p{
+    background-color: #333;
+    color: #fff;
+    width: fit-content;
+    border-radius: 24px;
+    clear: both;
+}
+.room .messages p.active{
+    background-color: #03a9f4;
+    float: right;
 }
 
 .room .msg input{
@@ -76,38 +89,39 @@ main{
     height: 42px;
     margin-top: 8px;
 }
+
 /*main*/
 
 
 /*scrollbar*/
-aside::-webkit-scrollbar-track
+aside::-webkit-scrollbar-track,.messages::-webkit-scrollbar-track
 {
 	border-radius: 6px;
 	background-color: #fff;
     transition: all 3s;
 }
-aside::-webkit-scrollbar
+aside::-webkit-scrollbar,.messages::-webkit-scrollbar
 {
 	border-radius: 8px;
 	width: 6px;
 	background-color: #fff;
     transition: all 3s;
 }
-aside::-webkit-scrollbar-thumb
+aside::-webkit-scrollbar-thumb,.messages::-webkit-scrollbar-thumb
 {
 	border-radius: 6px;
 	background-color: #fff;
 }
 
-aside:hover::-webkit-scrollbar-track
+aside:hover::-webkit-scrollbar-track,.messages::-webkit-scrollbar-track,.messages
 {
 	background-color: #F5F5F5;
 }
-aside:hover::-webkit-scrollbar
+aside:hover::-webkit-scrollbar,.messages::-webkit-scrollbar
 {
 	background-color: #F5F5F5;
 }
-aside:hover::-webkit-scrollbar-thumb
+aside:hover::-webkit-scrollbar-thumb,.messages::-webkit-scrollbar-thumb
 {
 	background-color: #c1c1c1;
 }

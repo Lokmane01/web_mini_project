@@ -21,7 +21,17 @@ export class AuthService {
   }  
   getToken():string {
     return localStorage.getItem('token')+"";
-  }          
+  }    
+  getUserId(){
+    let authToken = this.getToken();
+    let id = "";
+    if(authToken!=""){
+      try{
+        id = JSON.parse(atob(authToken.split('.')[1])).id;
+      }catch(e){}
+    }
+    return id;
+  }      
   logout() {
     localStorage.removeItem("token");
   }
