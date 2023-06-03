@@ -22,28 +22,42 @@ export class HomeComponent implements OnInit{
       if(res!=""){
         try{
           let data:any = JSON.parse(res);
-          if(this.chat._id==data.chat){
+          if(this.chat!=undefined && this.chat._id==data.chat){
             this.messages.push(data);
-            this.changeDetection.detectChanges();
-            this.scrollToBottom();
           }
+          let i = this.chats.findIndex(function(item:any){return item._id.toString()==data.chat});
+          if(i>=0){
+            this.chats[i].last_message = data.message;
+            this.chats[i].last_message_date = data.date;
+            this.chats = this.chats.sort(this.compare)
+          }
+          this.changeDetection.detectChanges();
+          this.scrollToBottom();
         }catch(e){}
       }
     });
     this.chatService.getChats().subscribe((res:any)=>{
       if(res.success){
         this.chats = res.data;
+        this.chats = this.chats.sort(this.compare)
         this.changeDetection.detectChanges();
       }
     })
     this.user_id = this.authService.getUserId();
+  }
+  compare(a:any,b:any){
+    if(a.last_message_date>b.last_message_date)
+      return -1;
+    else if(a.last_message_date<b.last_message_date)
+      return 1;  
+    return 0;
   }
   setChat(chat:any){
     this.chat = chat;
     this.msgForm.reset();
     this.chatService.getMessages(chat._id).subscribe((res:any)=>{
       if(res.success){
-        this.messages = res.data
+        this.messages = res.data;
         this.changeDetection.detectChanges();
         this.scrollToBottom();
       }
@@ -56,6 +70,12 @@ export class HomeComponent implements OnInit{
         this.msgForm.reset();
         if(this.chat._id==data.chat){
           this.messages.push(res.data);
+          let i = this.chats.findIndex(function(item:any){return item._id.toString()==res.data.chat});
+          if(i>=0){
+            this.chats[i].last_message = res.data.message;
+            this.chats[i].last_message_date = res.data.date;
+            this.chats = this.chats.sort(this.compare)
+          }
           this.changeDetection.detectChanges();
           this.scrollToBottom();
         }
@@ -66,5 +86,18 @@ export class HomeComponent implements OnInit{
     try {
         this.msgContainer.nativeElement.scrollTop = this.msgContainer.nativeElement.scrollHeight;
     } catch(err) { }                 
-}
+  }
+  getDate(date:Date):string{
+    if(date==null)
+      return "";
+    let d0:Date = new Date();
+    let d:Date = new Date(date);
+    let diff = Math.abs(d.getTime()-d0.getTime());
+    if(diff/(1000*60*60*24)<1)
+      return d.toISOString().split('T')[1].substring(0,5);
+    else if(diff/(1000*60*60*24)>=1)
+      return 'yesterday';
+    else
+      return d.getDay()+"/"+d.getMonth()+"/"+d.getFullYear();
+  }
 }

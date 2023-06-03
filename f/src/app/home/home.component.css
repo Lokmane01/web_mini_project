@@ -7,6 +7,7 @@ aside{
 }
 .room_item{
     cursor: pointer;
+    position: relative;
 }
 .room_item.active{
     background-color: #03a9f4!important;
@@ -40,7 +41,13 @@ p{
     font-size: 14px;
     margin-top: 8px;
 }
-
+.room_item .date{
+    position: absolute;
+    top: 0;
+    right: 0;
+    line-height: 24px;
+    font-size: 16px;
+}
 /*main*/
 main{
     position: absolute;

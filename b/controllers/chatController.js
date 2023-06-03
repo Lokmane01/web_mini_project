@@ -30,6 +30,8 @@ exports.get = async function(req,res,next){
         data[i] = {};
         data[i]._id = chats[i]._id;
         data[i].user_id = chats[i].users[0];
+        data[i].last_message = chats[i].last_message;
+        data[i].last_message_date = chats[i].last_message_date;
         let user = await User.findById(data[i].user_id);
         data[i].user_name = user.user_name;
     }
