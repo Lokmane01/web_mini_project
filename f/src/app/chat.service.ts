@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { io } from "socket.io-client";
 import { BehaviorSubject, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { AuthService } from './auth.service';
 
 
 @Injectable({
@@ -9,8 +10,12 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ChatService {
 
-  constructor(private http:HttpClient) { }
-  socket = io('http://localhost:3001');
+  constructor(private http:HttpClient,private authService:AuthService) { }
+  socket = io('http://localhost:3001',{
+    extraHeaders: {
+      "auth": this.authService.getToken()
+    }
+  });
   public message$: BehaviorSubject<string> = new BehaviorSubject('');
 /*
   public sendMessage(message: any) {
@@ -20,6 +25,7 @@ export class ChatService {
 */
   public getNewMessage = () => {
     this.socket.on('message', (message) =>{
+    console.log("m:"+message)
       this.message$.next(message);
     });
     return this.message$.asObservable();

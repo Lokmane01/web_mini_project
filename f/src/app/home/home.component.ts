@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit{
 
   ngOnInit(): void {
     this.chatService.getNewMessage().subscribe((res:any)=>{
-
+      console.log(res)
     });
     this.chatService.getChats().subscribe((res:any)=>{
       if(res.success){

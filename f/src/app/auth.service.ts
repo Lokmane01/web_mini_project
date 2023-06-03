@@ -19,14 +19,14 @@ export class AuthService {
   setToken(res:any) {
     localStorage.setItem('token', res.token);
   }  
-  getToken():string|null {
-    return localStorage.getItem('token');
+  getToken():string {
+    return localStorage.getItem('token')+"";
   }          
   logout() {
     localStorage.removeItem("token");
   }
   public isLoggedIn():boolean{
     const authToken = this.getToken();
-    return authToken!=null && authToken!="";
+    return authToken!="null";
   } 
 }

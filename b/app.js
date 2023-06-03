@@ -17,19 +17,8 @@ mongoose.connect('mongodb://127.0.0.1:27017/web');
 app.use(cors());
 //socket
 const server = require('http').createServer(app);
-const io = require('socket.io')(server, {
-  cors: {
-    origin: 'http://localhost:4200',
-  }
-});
-io.on('connection', (s) => {
-  console.log("c")
-  s.on('disconnect', () => {
-    console.log("d")
-  });
-});
-server.listen(3001);
-//socket
+require('./socket').start();
+//
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

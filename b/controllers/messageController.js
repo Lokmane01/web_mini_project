@@ -1,10 +1,13 @@
 const message = require("../models/message");
 const mongoose = require('mongoose');
 const { getUserId } = require("./authController");
+const Chat = require("../models/chat");
+const { send } = require("../socket");
 
 
 exports.create = async function(req,res,next){
     let msg = new message();
+    let chat = await Chat.findById(req.body.chat);
     msg.chat = req.body.chat;
     msg.user = getUserId(req.headers.authorization);
     msg.date = Date.now();
@@ -17,6 +20,8 @@ exports.create = async function(req,res,next){
     }catch{
     }
     await msg.save();
+    let j = chat.users.findIndex(function(item){return item.toString()==msg.user});
+    send(chat.users[1-j].toString(),msg.message)
     return res.json({success:true});
 }
 exports.get = async function(req,res,next){
