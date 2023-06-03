@@ -1,0 +1,102 @@
+aside{
+    width: 360px;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid #999;
+}
+.room_item{
+    cursor: pointer;
+}
+.room_item:hover{
+    background-color: #F5F5F5;
+}
+.room_item>*{
+    display: inline-block;
+}
+.room_item img{
+    height: 48px;
+    width: 48px;
+    vertical-align: top;
+}
+.room_item div{
+    margin-left: 16px;
+}
+p{
+    margin: 0;
+}
+.room_item .user_name{
+    line-height: 24px;
+    font-size: 18px;
+}
+.room_item .msg{
+    line-height: 16px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/*main*/
+main{
+    position: absolute;
+    top: 0;
+    left: 360px;
+    right: 0;
+    bottom: 0;
+}
+.room .user_name{
+    line-height: 18px;
+    font-size: 18px;
+}
+.room .status{
+    line-height: 14px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+.room .messages{
+    background-color: #F5F5F5;
+}
+
+.room .msg input{
+    border: none;
+    outline: none
+}
+.room .msg button{
+    height: 42px;
+    margin-top: 8px;
+}
+/*main*/
+
+
+/*scrollbar*/
+aside::-webkit-scrollbar-track
+{
+	border-radius: 6px;
+	background-color: #fff;
+    transition: all 3s;
+}
+aside::-webkit-scrollbar
+{
+	border-radius: 8px;
+	width: 6px;
+	background-color: #fff;
+    transition: all 3s;
+}
+aside::-webkit-scrollbar-thumb
+{
+	border-radius: 6px;
+	background-color: #fff;
+}
+
+aside:hover::-webkit-scrollbar-track
+{
+	background-color: #F5F5F5;
+}
+aside:hover::-webkit-scrollbar
+{
+	background-color: #F5F5F5;
+}
+aside:hover::-webkit-scrollbar-thumb
+{
+	background-color: #c1c1c1;
+}
+/*scrollbar*/

@@ -20,8 +20,11 @@ const io = require('socket.io')(server, {
     origin: 'http://localhost:4200',
   }
 });
-io.on('connection', () => {
+io.on('connection', (s) => {
   console.log("c")
+  s.on('disconnect', () => {
+    console.log("d")
+  });
 });
 server.listen(3001);
 //socket
