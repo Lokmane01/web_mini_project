@@ -31,6 +31,10 @@ exports.create = async function(req,res,next){
     if(n==0){
         await chat.save();
         data._id = chat._id;
+        if(user.image!=undefined)
+            data.image = user.image;
+        else 
+            data.image="1.jpg";
         return res.json({success:true,data:data,isNew:true});
     }
     
@@ -51,6 +55,10 @@ exports.get = async function(req,res,next){
         data[i].last_message_date = chats[i].last_message_date;
         let user = await User.findById(data[i].user_id);
         data[i].user_name = user.user_name;
+        if(user.image!=undefined)
+            data.image = user.image;
+        else 
+            data.image="1.jpg";
     }
     return res.json({success:true,data:data});
 }

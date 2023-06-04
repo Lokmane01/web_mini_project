@@ -22,5 +22,9 @@ function start(){
 function send(to,message){
     io.to(to).emit('message',message);
 }
+function sendUp(){
+    io.emit('up');
+}
 exports.start = start;
 exports.send = send;
+exports.sendUp = sendUp;

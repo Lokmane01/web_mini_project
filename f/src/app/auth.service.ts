@@ -16,6 +16,12 @@ export class AuthService {
   login(user:IUser){
     return this.http.post("http://localhost:3000/login",user,{responseType:'json'});
   }
+  save(user:IUser,image:any){
+    const formData: FormData = new FormData();
+    formData.append('image', image);
+    formData.append('user_name', user.user_name);
+    return this.http.put('http://localhost:3000/user/',formData,{responseType:'json'});
+  }
   setToken(res:any) {
     localStorage.setItem('token', res.token);
   }  
@@ -31,6 +37,16 @@ export class AuthService {
       }catch(e){}
     }
     return id;
+  }    
+  getUser(){
+    let authToken = this.getToken();
+    let user_name = "";
+    if(authToken!=""){
+      try{
+        user_name = JSON.parse(atob(authToken.split('.')[1])).user_name;
+      }catch(e){}
+    }
+    return user_name;
   }      
   logout() {
     localStorage.removeItem("token");

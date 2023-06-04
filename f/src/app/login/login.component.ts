@@ -21,7 +21,7 @@ export class LoginComponent {
     this.auth.login(user).subscribe((res:any)=>{
       if(res.success){
         this.auth.setToken(res);
-        //this.router.navigate(['home']);
+        this.router.navigate(['home']);
       }
       else//to0
         console.log(res)

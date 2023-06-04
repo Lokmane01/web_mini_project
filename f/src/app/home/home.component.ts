@@ -3,6 +3,7 @@ import { ChatService } from '../chat.service';
 import {NgForm} from '@angular/forms'
 import { AuthService } from '../auth.service';
 import { IUser } from '../user.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -20,7 +21,7 @@ export class HomeComponent implements OnInit{
 
   s:boolean=false;
 
-  constructor(private chatService:ChatService,private authService:AuthService, private changeDetection: ChangeDetectorRef){}
+  constructor(private router:Router,private chatService:ChatService,private authService:AuthService, private changeDetection: ChangeDetectorRef){}
 
   ngOnInit(): void {
     this.chatService.getNewMessage().subscribe((res:any)=>{
@@ -132,5 +133,10 @@ export class HomeComponent implements OnInit{
       })
     }else
       this.s = false;
+  }
+
+  logout(){
+    this.authService.logout();
+    this.router.navigate(['login']);
   }
 }
