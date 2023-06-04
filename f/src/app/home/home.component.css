@@ -5,19 +5,7 @@ aside{
     overflow-y: auto;
     border-right: 1px solid #999;
 }
-.nav{
-    position: absolute;
-    right: 0;
-    top: 0;
-}
-.nav li{
-    display: inline-block;
-    cursor: pointer;
-    margin-right: 16px;
-}
-.nav p:hover{
-    color: #000;
-}
+
 .resaults p:hover{
     background-color: #F5F5F5;
     cursor: pointer;

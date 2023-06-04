@@ -1,11 +1,5 @@
 <aside>
     <div class="search d-flex py-2">
-        <div class="nav my-4">
-            <ul>
-                <li><a routerLink="profile">My profile</a></li>
-                <li (click)="logout()">Logout</li>
-            </ul>
-        </div>
         <form #sForm="ngForm" class="px-2" style="flex-grow: 1;" >
             <input type="text" class="px-2 w-100" placeholder="search" (input)="search($event)"/>
         </form>
