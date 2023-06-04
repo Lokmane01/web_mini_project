@@ -39,4 +39,8 @@ export class AuthService {
     const authToken = this.getToken();
     return authToken!="null";
   } 
+
+  search(s:string){
+    return this.http.get("http://localhost:3000/user/search/"+s,{responseType:'json'});
+  }
 }

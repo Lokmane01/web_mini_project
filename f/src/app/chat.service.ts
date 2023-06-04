@@ -24,8 +24,8 @@ export class ChatService {
     return this.message$.asObservable();
   };
 
-  public createChat(users:string[]){
-    return this.http.post('http://localhost:3000/chat',users,{responseType:'json'});
+  public createChat(user:string){
+    return this.http.post('http://localhost:3000/chat',{user:user},{responseType:'json'});
   }
   public getChats(){
     return this.http.get('http://localhost:3000/chat',{responseType:'json'});

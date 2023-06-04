@@ -2,6 +2,7 @@ import { Component,OnInit,ChangeDetectorRef,ViewChild,ElementRef } from '@angula
 import { ChatService } from '../chat.service';
 import {NgForm} from '@angular/forms'
 import { AuthService } from '../auth.service';
+import { IUser } from '../user.model';
 
 @Component({
   selector: 'app-home',
@@ -9,12 +10,16 @@ import { AuthService } from '../auth.service';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit{
+  users!:IUser[];
   chats:any = [];
   chat:any = undefined;
   messages:any = undefined;
   user_id:string = "";
   @ViewChild('msgForm') msgForm!: NgForm;
   @ViewChild('msgContainer') msgContainer!: ElementRef;
+
+  s:boolean=false;
+
   constructor(private chatService:ChatService,private authService:AuthService, private changeDetection: ChangeDetectorRef){}
 
   ngOnInit(): void {
@@ -51,6 +56,21 @@ export class HomeComponent implements OnInit{
     else if(a.last_message_date<b.last_message_date)
       return 1;  
     return 0;
+  }
+  addChat(user_id:any){
+    this.chatService.createChat(user_id).subscribe((res:any)=>{
+      if(res.success){
+        if(res.isNew){
+          this.chats.push(res.data);
+          this.chat = res.data;
+        }else{
+          let j = this.chats.findIndex((item:any)=>{return item.user_id==res.data.user_id});
+          this.chat = this.chats[j];
+        }
+        this.s = false;
+        this.setChat(this.chat);
+      }
+    })
   }
   setChat(chat:any){
     this.chat = chat;
@@ -99,5 +119,18 @@ export class HomeComponent implements OnInit{
       return 'yesterday';
     else
       return d.getDay()+"/"+d.getMonth()+"/"+d.getFullYear();
+  }
+
+  search(event:any){
+    if(event.target.value!=""){
+      this.s = true;
+      this.authService.search(event.target.value).subscribe((res:any)=>{
+        if(res.success){
+          this.users = res.data;
+          this.changeDetection.detectChanges();
+        }
+      })
+    }else
+      this.s = false;
   }
 }

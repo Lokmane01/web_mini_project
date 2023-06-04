@@ -1,6 +1,7 @@
 var express = require('express');
 const jwt = require('jsonwebtoken');
 const { key } = require('../controllers/authController');
+const { search } = require('../controllers/userController');
 var router = express.Router();
 
 router.use((req, res, next) => {
@@ -17,9 +18,6 @@ router.use((req, res, next) => {
   }
 })
 
-
-router.get('/', function(req, res, next) {
-  res.send('respond with a resource');
-});
+router.get('/search/:user_name', search);
 
 module.exports = router;

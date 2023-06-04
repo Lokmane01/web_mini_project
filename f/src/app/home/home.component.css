@@ -5,6 +5,10 @@ aside{
     overflow-y: auto;
     border-right: 1px solid #999;
 }
+.resaults p:hover{
+    background-color: #F5F5F5;
+    cursor: pointer;
+}
 .room_item{
     cursor: pointer;
     position: relative;

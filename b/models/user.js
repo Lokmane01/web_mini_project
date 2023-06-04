@@ -31,5 +31,7 @@ const userSchema = new Schema(
         }
     }
 );
+
+userSchema.index({name: 'text', 'user_name': 'text'});
 const user = mongoose.model('user',userSchema);
 module.exports = user;

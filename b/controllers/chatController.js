@@ -5,10 +5,15 @@ const User = require("../models/user");
 
 exports.create = async function(req,res,next){
     let chat = new Chat();
+    let id = getUserId(req.headers.authorization);
     if(!mongoose.Types.ObjectId.isValid(req.body.user))
         return res.json({success:false});
+    if(req.body.user==id)
+        return res.json({success:false});
+    chat.users.push(id);
     chat.users.push(req.body.user);
-    chat.users.push(getUserId(req.headers.authorization));
+    
+    console.log(chat)
     try{
         e = chat.validateSync();
         if(e){
@@ -16,8 +21,20 @@ exports.create = async function(req,res,next){
         }
     }catch{
     }
-    await chat.save();
-    return res.json({success:true});
+    let j = chat.users.findIndex(item=>{return item==id});
+    data = {};
+    data.user_id = req.body.user;
+    let user = await User.findById(data.user_id);
+    data.user_name = user.user_name;
+
+    n = await chat.countSimilar();
+    if(n==0){
+        await chat.save();
+        data._id = chat._id;
+        return res.json({success:true,data:data,isNew:true});
+    }
+    
+    return res.json({success:true,data:data,isNew:false});
 }
 
 exports.get = async function(req,res,next){

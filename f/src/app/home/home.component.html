@@ -1,6 +1,14 @@
 <aside>
-    <div></div>
-    <div class="">
+    <div class="search d-flex py-2">
+        <div>profile</div>
+        <form #sForm="ngForm" class="px-2" style="flex-grow: 1;" >
+            <input type="text" class="px-2 w-100" placeholder="search" (input)="search($event)"/>
+        </form>
+    </div>
+    <div class="resaults" [ngClass]="!s?'d-none':''">
+        <p *ngFor="let user of users" class="my-1 py-2 px-3" (click)="addChat(user._id);sForm.reset()">{{user.user_name}}</p>
+    </div>
+    <div [ngClass]="s?'d-none':''">
         <div class="room_item py-3 px-2" *ngFor="let chatItem of chats" (click)="setChat(chatItem)" [ngClass]="chat!=undefined&&chat._id==chatItem._id?'active':''">
             <img src=""/>
             <div>

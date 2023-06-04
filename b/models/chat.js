@@ -9,6 +9,21 @@ const chatSchema = new Schema(
     },
     {
         versionKey:false, 
+        methods: {
+            async countSimilar(){
+                return await  mongoose.model('user').count({
+                    $and:[
+                        {
+                            _id:{$ne:this._id}
+                        },
+                        {
+                            users:this.users
+                        }
+                    ]
+                });
+            }
+            
+        }
     }
 );
 const chat = mongoose.model('chat',chatSchema);
