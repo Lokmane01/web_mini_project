@@ -24,6 +24,15 @@ export class ChatService {
     return this.message$.asObservable();
   };
 
+  
+  public up$: BehaviorSubject<string> = new BehaviorSubject('');
+  public getUp = () => {
+    this.socket.on('up', (message) =>{
+      this.up$.next(message);
+    });
+    return this.up$.asObservable();
+  };
+
   public createChat(user:string){
     return this.http.post('http://localhost:3000/chat',{user:user},{responseType:'json'});
   }

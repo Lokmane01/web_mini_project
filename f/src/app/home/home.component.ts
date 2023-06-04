@@ -24,6 +24,15 @@ export class HomeComponent implements OnInit{
   constructor(private router:Router,private chatService:ChatService,private authService:AuthService, private changeDetection: ChangeDetectorRef){}
 
   ngOnInit(): void {
+    this.chatService.getUp().subscribe((res:any)=>{
+      this.chatService.getChats().subscribe((res:any)=>{
+        if(res.success){
+          this.chats = res.data;
+          this.chats = this.chats.sort(this.compare)
+          this.changeDetection.detectChanges();
+        }
+      })
+    })
     this.chatService.getNewMessage().subscribe((res:any)=>{
       if(res!=""){
         try{
@@ -47,6 +56,7 @@ export class HomeComponent implements OnInit{
         this.chats = res.data;
         this.chats = this.chats.sort(this.compare)
         this.changeDetection.detectChanges();
+        console.log(res.data)
       }
     })
     this.user_id = this.authService.getUserId();
