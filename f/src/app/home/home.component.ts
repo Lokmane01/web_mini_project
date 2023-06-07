@@ -56,7 +56,6 @@ export class HomeComponent implements OnInit{
         this.chats = res.data;
         this.chats = this.chats.sort(this.compare)
         this.changeDetection.detectChanges();
-        console.log(res.data)
       }
     })
     this.user_id = this.authService.getUserId();
@@ -126,10 +125,10 @@ export class HomeComponent implements OnInit{
     let diff = Math.abs(d.getTime()-d0.getTime());
     if(diff/(1000*60*60*24)<1)
       return d.toISOString().split('T')[1].substring(0,5);
-    else if(diff/(1000*60*60*24)>=1)
+    else if(diff/(1000*60*60*24)<=2)
       return 'yesterday';
     else
-      return d.getDay()+"/"+d.getMonth()+"/"+d.getFullYear();
+    return d.toISOString().split('T')[0].split("-").reverse().join("/");
   }
 
   search(event:any){
@@ -148,5 +147,8 @@ export class HomeComponent implements OnInit{
   logout(){
     this.authService.logout();
     this.router.navigate(['login']);
+  }
+  getU(){
+    return this.authService.getUser();
   }
 }

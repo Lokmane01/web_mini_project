@@ -11,13 +11,16 @@ const chatSchema = new Schema(
         versionKey:false, 
         methods: {
             async countSimilar(){
-                return await  mongoose.model('user').count({
+                return await  mongoose.model('chat').count({
                     $and:[
                         {
                             _id:{$ne:this._id}
                         },
                         {
-                            users:this.users
+                            users:this.users.at(0)
+                        },
+                        {
+                            users:this.users.at(1)
                         }
                     ]
                 });

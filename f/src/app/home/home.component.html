@@ -1,4 +1,5 @@
 <aside>
+    <div style="text-align: center;">{{getU()}}</div>
     <div class="search d-flex py-2">
         <form #sForm="ngForm" class="px-2" style="flex-grow: 1;" >
             <input type="text" class="px-2 w-100" placeholder="search" (input)="search($event)"/>
@@ -25,7 +26,6 @@
     <div [ngClass]="chat==undefined?'d-none':'d-flex'" class="room flex-column" style="height: 100%;">
         <div class="p-3">
             <p class="user_name">{{chat!=undefined?chat.user_name:''}}</p>
-            <p class="status">online</p>
         </div>
         <div class="messages px-2" #msgContainer style="flex-grow: 1;">
             <p *ngFor="let msg of messages" class="d-block py-2 px-3 m-2" [ngClass]="msg.user==user_id?'active':''"

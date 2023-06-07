@@ -2,6 +2,7 @@ const Chat = require("../models/chat");
 const mongoose = require('mongoose');
 const { getUserId } = require("./authController");
 const User = require("../models/user");
+const { sendUp } = require("../socket");
 
 exports.create = async function(req,res,next){
     let chat = new Chat();
@@ -21,17 +22,18 @@ exports.create = async function(req,res,next){
         }
     }catch{
     }
-    let j = chat.users.findIndex(item=>{return item==id});
     data = {};
     data.user_id = req.body.user;
     let user = await User.findById(data.user_id);
     data.user_name = user.user_name;
 
     n = await chat.countSimilar();
+    console.log(n)
     if(n==0){
         await chat.save();
         data._id = chat._id;
         
+        sendUp();
         data.image = user.image;
         if(!user.image)
             data.image="1.jpg";
